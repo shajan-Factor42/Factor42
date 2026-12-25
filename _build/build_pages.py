@@ -85,6 +85,19 @@ def mark(on_ink=False, cls="brand-mark", size=None):
 BRAND_WORD = '<span class="brand-word">Factor<sup>42</sup></span>'
 
 
+# Google Analytics 4: property "Factor 42", web stream factor42media.com. Leave empty to switch it off.
+# If this ID is ever added to a Tag Manager container on this site, empty it here or visits count twice.
+GA4_ID = "G-K8TRPJS012"
+
+
+def analytics():
+    if not GA4_ID:
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA4_ID}"></script>\n'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            f"gtag('js',new Date());gtag('config','{GA4_ID}');</script>\n")
+
+
 def head(title, desc, path, graph=None, noindex=False, pre="", og_type="website", extra="", og_image=None, og_alt=None):
     a = pre
     url = f"{BASE}/{path}"
@@ -122,7 +135,7 @@ def head(title, desc, path, graph=None, noindex=False, pre="", og_type="website"
 <link rel="preload" href="{a}assets/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{a}assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}assets/css/site.css">
-<script>document.documentElement.className='js';</script>
+{analytics()}<script>document.documentElement.className='js';</script>
 <script src="{a}assets/js/site.js" defer></script>
 {chat}{ld}
 </head>
