@@ -85,6 +85,28 @@ def mark(on_ink=False, cls="brand-mark", size=None):
 BRAND_WORD = '<span class="brand-word">Factor<sup>42</sup></span>'
 
 
+# Google Tag Manager container for factor42media.com. Leave empty to switch it off.
+# Google Analytics goes inside this container, not on the page, or visits count twice.
+GTM_ID = "GTM-MKGW564Z"
+
+
+def tag_manager():
+    if not GTM_ID:
+        return ""
+    return """<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-MKGW564Z');</script>
+<!-- End Google Tag Manager -->
+""".replace("GTM-MKGW564Z", GTM_ID)
+
+
+def tag_manager_noscript():
+    if not GTM_ID:
+        return ""
+    return """<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MKGW564Z" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+""".replace("GTM-MKGW564Z", GTM_ID)
+
+
 def head(title, desc, path, graph=None, noindex=False, pre="", og_type="website", extra="", og_image=None, og_alt=None):
     a = pre
     url = f"{BASE}/{path}"
@@ -122,12 +144,12 @@ def head(title, desc, path, graph=None, noindex=False, pre="", og_type="website"
 <link rel="preload" href="{a}assets/fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{a}assets/fonts/geist-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{a}assets/css/site.css">
-<script>document.documentElement.className='js';</script>
+{tag_manager()}<script>document.documentElement.className='js';</script>
 <script src="{a}assets/js/site.js" defer></script>
 {chat}{ld}
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+{tag_manager_noscript()}<a class="skip-link" href="#main">Skip to content</a>
 """
 
 
