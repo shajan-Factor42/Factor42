@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factor42 social preview</title>
+<meta name="claude:search" content="A week-by-week preview of scheduled social media posts, shown as feed-style mockups with the image, caption, posting time and network for each post. Works like a social media content calendar or post planner preview.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#d5dbe0,#16191c);--card:light-dark(#fff,#20252a);--ink:light-dark(#111,#eef1f3);--mute:light-dark(#555d66,#9aa4ad);--line:light-dark(#c3cad0,#333a41);--red:#e8251a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#111;color:#fff;padding:34px 0 26px}
+header h1{font-size:clamp(32px,5vw,48px)}
+header p{color:#c9cfd4;max-width:70ch;margin:10px 0 0}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:18px}
+.stats b{font:700 30px "Inter Tight",sans-serif;display:block;color:#fff}.stats span{color:#aab2b9;font-size:14px}
+</style>
+<header><div class="wrap">
+<h1 id="wk">Social preview</h1>
+<p>What the weekly task would queue in Metricool, shown as it will look in each feed. Queued in Metricool unless marked otherwise.</p>
+<div class="stats" id="stats"></div>
+</div></header>
+<style>
+.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.days button{flex:none;font:600 15px Inter,sans-serif;padding:10px 16px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;padding-bottom:30px}
+.post{background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.meta{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;font-size:14px;border-bottom:1px solid var(--line)}
+.net{font-weight:600;display:flex;gap:8px;align-items:center}
+.dot{width:10px;height:10px;border-radius:50%}
+.who{display:flex;gap:10px;align-items:center;padding:12px 14px 4px}
+.av{width:38px;height:38px;border-radius:8px;background:#0c1626;color:#fff;font:700 18px "Inter Tight";display:grid;place-items:center}
+.who small{display:block;color:var(--mute);font-size:13px}
+.txt{white-space:pre-line;padding:8px 14px 12px;font-size:15px}
+.txt.clip{max-height:9.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent)}
+.more{background:none;border:0;color:var(--mute);font:600 14px Inter;padding:0 14px 10px;text-align:left;cursor:pointer;min-height:32px}
+.media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000}
+.media img{flex:none;width:100%;scroll-snap-align:start;display:block}
+.media.multi::after{content:""}
+.count{font-size:13px;color:var(--mute);padding:6px 14px}
+.first{margin:10px 14px 14px;padding:10px 12px;background:light-dark(#eef1f3,#2a3036);border-radius:8px;font-size:14px;overflow-wrap:anywhere}
+.first b{display:block;font-size:13px;color:var(--mute);font-weight:600}
+.flag{margin:0 14px 12px;font-size:13px;color:var(--red);font-weight:600}
+.empty{padding:30px 0;color:var(--mute)}
+</style>
+<main class="wrap">
+<nav class="days" id="days" aria-label="Day"></nav>
+<section class="grid" id="grid"></section>
+</main>
+<style>
+.manual{background:#111;color:#fff;padding:30px 0 40px}
+.manual h2{font-size:32px}.manual p{color:#c9cfd4;margin:8px 0 18px;max-width:70ch}
+.manual .grid .post{background:#1c2126;border-color:#333a41;color:#eef1f3}
+.manual .meta{border-color:#333a41}
+</style>
+<section class="manual"><div class="wrap">
+<h2>You post these yourself</h2>
+<p>Facebook isn't connected in Metricool, and Reels wait on the video. Here's the copy and image for each.</p>
+<div class="grid" id="man"></div>
+</div></section>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL={LinkedIn:'#0a66c2',Instagram:'#d62976',GBP:'#34a853',Facebook:'#1877f2',YouTube:'#ff0000'};
+const NAME={GBP:'Google Business Profile'};
+let D={posts:[],manual:[]},day='All';
+function card(p,i,man){
+  const imgs=(p.imgs||(p.img?[p.img]:[])).map(s=>`<img src="${esc(s)}" alt="" loading="lazy">`).join('');
+  return `<article class="post"><div class="meta"><span class="net"><span class="dot" style="background:${COL[p.net]}"></span>${esc(NAME[p.net]||p.net)}${man?' · '+esc(p.fmt):''}</span><span>${esc(p.day)}${p.time?' · '+esc(p.time)+' ET':''}</span></div>
+  <div class="who"><div class="av">F</div><div><b>Factor42 Media</b><small>${p.net==='Instagram'?'@factor42media':'Company page'}</small></div></div>
+  <div class="txt clip" id="t${man?'m':''}${i}">${esc(p.text)}</div><button class="more" data-t="t${man?'m':''}${i}">Show full text</button>
+  ${imgs?`<div class="media">${imgs}</div>`:'<div class="count">No image yet (video post)</div>'}
+  ${p.imgs&&p.imgs.length>1?`<div class="count">${p.imgs.length} slides · swipe</div>`:''}
+  ${p.first?`<div class="first"><b>First comment</b>${esc(p.first)}</div>`:''}
+  ${p.moved?'<div class="flag">Moved from Thu: it links to Friday’s blog post.</div>':''}
+  ${p.bio?'<div class="flag">'+esc(p.bio)+'</div>':''}${p.link?'<a class="flag" style="display:block" href="'+esc(p.link)+'">Open in Metricool</a>':''}
+  </article>`;
+}
+function render(){
+  const list=D.posts.filter(p=>day==='All'||p.day===day);
+  document.getElementById('grid').innerHTML=list.length?list.map((p,i)=>card(p,i)).join(''):'<p class="empty">No automated posts this day.</p>';
+  document.querySelectorAll('#days button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===day));
+}
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;
+  if(d.title)document.getElementById('wk').textContent=d.title;
+  const days=['All',...new Set(d.posts.map(p=>p.day))];
+  document.getElementById('days').innerHTML=days.map(x=>`<button data-d="${esc(x)}">${esc(x)}</button>`).join('');
+  const n=c=>d.posts.filter(p=>p.net===c).length;
+  document.getElementById('stats').innerHTML=[[d.posts.length,'posts queued'],[n('LinkedIn'),'LinkedIn'],[n('Instagram'),'Instagram'],[n('GBP'),'Google Business'],[d.manual.length,'for you to post']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+  document.getElementById('man').innerHTML=d.manual.map((p,i)=>card(p,i,1)).join('');
+  render();
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('#days button');if(b){day=b.dataset.d;render();return}
+  const m=e.target.closest('.more');if(m){const t=document.getElementById(m.dataset.t);const c=t.classList.toggle('clip');m.textContent=c?'Show full text':'Show less'}
+});
+}
+</script>
+</body></html>

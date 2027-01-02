@@ -28,3 +28,9 @@ never add calendar notes, keywords or client names to it. If the calendar copy c
 The planner runs the claims check (no 70%, no SLAs or turnaround promises, no prices, no client names,
 no Deep Thought, never AdOps.rocks, Factor42 one word, approved percentages only) and moves any post that
 links a blog post to after that post goes live. Never edit copy to get past a failed check: skip it and report.
+
+## Preview page
+After scheduling, save `{key: plannerUrl}` for each queued post to /tmp/links.json, run
+`python3 _build/social_preview.py /tmp/plan.json /tmp/preview /tmp/links.json`, and republish the preview
+artifact c1b710aa-3e11-49ba-bf3d-c361b3bf0e51 with publish_files (get_artifact for base_version first;
+mode "replace"; every file the script lists, served at the same relative path). Put its link in the summary.
