@@ -85,6 +85,11 @@ def main():
             skipped.append({"key": key(r), "why": f"no video yet (needs assets/social/video/{vid})"})
             continue
         text, first = r["c"], ""
+        if r["ch"] == "YouTube":
+            # the row holds the video script; use the same week's Reel caption as the description
+            reel = next((x for x in ROWS if x["ch"] == "Instagram" and "Reel" in x["fmt"] and x["a"] == r["a"]), None)
+            text = reel["c"] if reel else r["h"].replace("Short · ", "")
+            text = text.replace("Link in bio.", "https://factor42media.com")
         if "CAPTION" in text:
             text = text.split("CAPTION", 1)[1].strip()
         first = r["first"]
