@@ -34,7 +34,7 @@ and pushes to `main` (GitHub Pages deploys from `main`).
   `POST_SEO` ([primary keyword first, then 3–4 secondary from the calendar notes], service slug).
 - Audience: agency owners/account teams and TV/radio sales leaders. Not small businesses (Deep Thought's audience).
 - Claims: only 98.6% delivery, 100+ partners, 12+ DSPs, 95%+ CTV completion, 50+ DOOH formats, over 30 channels.
-  Never: the 70% figure, launch-time/turnaround promises, SLAs, guarantees, prices, client names. Brand: "Factor42" (one word).
+  Never: the 70% figure, launch-time/turnaround promises, SLAs, guarantees, prices, client names. Brand: "Factor42" (one word). The platform is always "Factor OMS"; never mention AdOps.rocks, adops.rocks or "AdOps" anywhere on the site (kept hidden for white-label). Also check the Factor OMS page and any `bodies/` edits for it.
 
 ## Build, check, push
 ```

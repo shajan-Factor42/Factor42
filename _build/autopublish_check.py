@@ -34,6 +34,7 @@ BANNED = [
     (r"\$\s?\d", "price / dollar figure"),
     (r"\bPamal\b|VisitIQ|\bVIQ\b|Adams Radio|Asheville Media|Gray Media|5 Star Media|Capital Vacations|North Coast", "client or prospect name"),
     (r"Deep ?Thought", "Deep Thought mention"),
+    (r"adops\s*\.?\s*rocks|\bAdOps\b", "AdOps.rocks / AdOps name (kept hidden for white-label; say Factor OMS)"),
     (r"Factor 42\b", "brand must be 'Factor42' (one word)"),
 ]
 for pat, why in BANNED:
