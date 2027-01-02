@@ -17,7 +17,11 @@ and pushes to `main` (GitHub Pages deploys from `main`).
 2. Catch-up: also publish up to 2 earlier Article rows whose status is not Live (oldest first), so a failed day is recovered.
 3. `fmt == "Article ~1,500 words"` rows are posts. `fmt == "Process"` rows are page tasks:
    - "Update /outsourced-ad-operations" and "Refresh /blog/what-is-streaming-tv-advertising": do them (edit `bodies/` or the article file), same checks.
-   - "New platform page": skip until Shajan confirms which platform name the public page uses; say so in the notification.
+   - "New Factor OMS platform page" (Jan 18): build a new site page at `/factor-oms` for the Factor OMS platform (Shajan chose the
+     public name "Factor OMS" on Jan 1, 2027). Model it on `broadcasters` (body in `bodies/`, a `page(...)` call in `build_pages.py`,
+     and add `("factor-oms", 0.8)` to the sitemap `core` list). Link it from /broadcasters and /agencies. CTA: book a demo.
+     Describe only what the brief lists (seller-built branded proposals, online advertiser approval, proposal to order, reporting in one
+     place); no SLAs, launch times, prices or client names. Same audit and push steps.
 
 ## Writing a post
 - Follow the brief exactly: suggested slug, the question-shaped H2s (each answered in its first sentence, 40–60 words, then expanded),
